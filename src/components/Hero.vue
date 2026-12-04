@@ -9,6 +9,8 @@
         :href="item.link"
         target="_blank"
         rel="noreferrer"
+        :aria-label="item.icon"
+        @click="trackClick(item)"
       >
         <Icon :icon="[item.iconFamily, item.icon]" class="mx-4" />
       </a>
@@ -30,6 +32,16 @@ export default {
         { link: '/pgp.asc', iconFamily: 'fa', icon: 'fingerprint' },
       ],
     };
+  },
+  methods: {
+    trackClick(item) {
+      this.$gtag.event('social_click', {
+        event_category: 'outbound',
+        event_label: item.icon,
+        link_url: item.link,
+        transport_type: 'beacon',
+      });
+    },
   },
 };
 </script>
